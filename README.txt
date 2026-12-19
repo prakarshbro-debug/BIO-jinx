@@ -1,7 +1,7 @@
 BioPython Academy — Pyodide worker fix
 
 Files in this package:
-- py-worker.mjs: new ES-module Web Worker that loads Pyodide 0.314.8 and Biopython.
+- py-worker.mjs: new ES-module Web Worker that loads Pyodide 0.314.8 and Biopython which is really we are trying to work worth to use it. 
 - sw.js: updated app-shell service worker; cache version v4 includes py-worker.mjs.
 - index-worker-patch.txt: exact changes needed in the existing index.html.
 
