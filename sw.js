@@ -1,9 +1,16 @@
 "use strict";
 
-/* BioPython Academy app-shell service worker. Bump the version on app-shell changes. */
+/* BioPython Academy app-shell service worker.
+   Bump the version whenever an app-shell file changes. */
 const CACHE_PREFIX = "biopython-academy-";
-const CACHE_NAME = `${CACHE_PREFIX}v3`;
-const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
+const CACHE_NAME = `${CACHE_PREFIX}v4`;
+const APP_SHELL = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icon.svg",
+  "./py-worker.mjs"
+];
 
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
@@ -26,8 +33,11 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
+
   const url = new URL(request.url);
   const scope = new URL(self.registration.scope);
+
+  // Let external CDN requests go directly to the network.
   if (url.origin !== scope.origin || !url.href.startsWith(scope.href)) return;
 
   if (request.mode === "navigate") {
@@ -54,6 +64,7 @@ self.addEventListener("fetch", event => {
   event.respondWith((async () => {
     const cached = await caches.match(request);
     if (cached) return cached;
+
     try {
       const response = await fetch(request);
       if (response && response.ok && response.type === "basic") {
