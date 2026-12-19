@@ -1,4 +1,83 @@
-                    
+                    BioPython Academy Proprietary Software Licence
+
+Version 1.0
+
+Copyright © 2026 BioPython Academy. All rights reserved.
+
+1. Ownership
+
+BioPython Academy, including its original source code, software architecture, interface design, educational content, documentation, branding, and original materials, is proprietary software owned by its respective copyright holder.
+
+No ownership or intellectual property rights are transferred through access to or use of this software.
+
+2. Restrictions
+
+Unless expressly authorised in writing by the copyright holder, no person or organisation may:
+
+- Copy, redistribute, publish, or resell this software or substantial portions of its original code.
+- Modify, reverse engineer, decompile, or create derivative versions of the proprietary software.
+- Remove copyright notices, licence notices, or ownership information.
+- Distribute the software as another product or service.
+- Provide unauthorised access to third parties.
+- Use the software's proprietary materials to create or market a competing product.
+
+3. Personal Use
+
+Personal access may be granted by the copyright holder under separately communicated terms.
+
+Personal access does not grant commercial redistribution, resale, sublicensing, or ownership rights.
+
+4. Commercial and Enterprise Licensing
+
+Companies, educational institutions, laboratories, and other organisations must obtain an appropriate written commercial licence before using BioPython Academy for organisational or commercial purposes.
+
+Commercial licences may specify:
+
+- Permitted number of employees or users.
+- Authorised features and modules.
+- Subscription or one-time payment arrangements.
+- Modification and customisation permissions.
+- Support and maintenance arrangements.
+- Licence duration and renewal conditions.
+
+The exact permissions are determined by the applicable signed commercial agreement.
+
+5. Third-Party Components
+
+This licence applies only to original materials owned by the BioPython Academy copyright holder.
+
+Third-party software, libraries, frameworks, datasets, fonts, and other incorporated materials remain subject to their respective licences and copyright terms.
+
+Nothing in this licence overrides third-party licensing obligations.
+
+6. No Warranty
+
+The software is provided on an "AS IS" and "AS AVAILABLE" basis, to the maximum extent permitted by applicable law.
+
+The copyright holder makes no warranties regarding uninterrupted operation, accuracy, fitness for a particular purpose, or compatibility.
+
+7. Termination
+
+Any permission granted under this licence may be terminated in accordance with the applicable licence agreement or applicable law if its conditions are materially violated.
+
+Upon termination, the affected user or organisation must stop the uses no longer authorised.
+
+8. Reservation of Rights
+
+All rights not expressly granted in writing are reserved by the copyright holder.
+
+Access to this repository does not automatically grant permission to use, distribute, modify, or commercially exploit the software.
+
+9. Contact and Licensing
+
+For commercial licensing, enterprise access, custom development, or written permission, contact the authorised copyright holder through the official BioPython Academy communication channel.
+
+---
+
+Licence: BPA-PL-1.0
+Type: Proprietary Software Licence
+Effective version: 1.0
+Copyright: © 2026 BioPython Academy. All rights reserved.
   1. Source Code.
 
   The "source code" for a work means the preferred form of the work
