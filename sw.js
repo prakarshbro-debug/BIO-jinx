@@ -3,7 +3,7 @@
 /* BioPython Academy app-shell service worker.
    Bump CACHE_NAME whenever any app-shell file changes. */
 const CACHE_PREFIX = "biopython-academy-";
-const CACHE_NAME = `${CACHE_PREFIX}v5`;
+const CACHE_NAME = `${CACHE_PREFIX}v6`;
 const APP_SHELL = [
   "./",
   "./index.html",

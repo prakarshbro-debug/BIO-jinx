@@ -385,4 +385,598 @@ print(count, mean_length)</code></pre>
       e:"Streaming processes records incrementally and can reduce memory use."
     },
     {
-      m:"05 · Databases", t:"Entrez:
+      m:"05 · Databases", t:"Entrez: search NCBI",
+      d:"Intermediate · 20 min",
+      body:`<p>Biopython's <code>Bio.Entrez</code> module can query NCBI's Entrez databases. Use a focused query and inspect the returned identifiers before downloading records.</p>
+      <pre class="code"><code>from Bio import Entrez
+
+Entrez.email = "your.email@example.org"
+handle = Entrez.esearch(db="nucleotide", term="BRCA1[Gene] AND human[Organism]", retmax=5)
+result = Entrez.read(handle)
+handle.close()
+print(result["IdList"])</code></pre>
+      <div class="callout">NCBI asks users to identify themselves with an email address. Follow its current usage policies, respect rate limits and do not send private information in queries.</div>`,
+      q:"What should you provide when using NCBI Entrez?", a:["A contact email and considerate request rates","A password in the query","No context or identification"], c:0,
+      e:"NCBI requests an email address and asks clients to follow its usage policies."
+    },
+    {
+      m:"05 · Databases", t:"Retrieve records with Entrez",
+      d:"Intermediate · 20 min",
+      body:`<p>After searching, retrieve records using their identifiers and parse the result in the format you expect. Always close network handles, even if parsing fails.</p>
+      <pre class="code"><code>from Bio import Entrez, SeqIO
+
+Entrez.email = "your.email@example.org"
+handle = Entrez.efetch(db="nucleotide", id="NM_007294", rettype="gb", retmode="text")
+try:
+    record = SeqIO.read(handle, "genbank")
+finally:
+    handle.close()
+
+print(record.id, record.annotations.get("organism"))</code></pre>
+      <p>Accession identifiers and database records can change. Save the accession, retrieval date and relevant metadata alongside analysis outputs so the source can be checked later.</p>`,
+      q:"Why record an accession and retrieval date?", a:["To make the data source traceable","To guarantee the sequence never changes","To replace quality checks"], c:0,
+      e:"Recording source identifiers and dates helps others verify which database record was analyzed."
+    },
+    {
+      m:"06 · Alignments", t:"Pairwise sequence alignment",
+      d:"Intermediate · 20 min",
+      body:`<p>Pairwise alignment arranges two sequences to make similarities and differences visible. Scoring choices influence the result; they are part of the analysis, not a cosmetic setting.</p>
+      <pre class="code"><code>from Bio.Align import PairwiseAligner
+
+aligner = PairwiseAligner()
+aligner.mode = "global"
+aligner.match_score = 2
+aligner.mismatch_score = -1
+aligner.open_gap_score = -2
+aligner.extend_gap_score = -0.5
+
+alignments = aligner.align("ACCGT", "ACGGT")
+print(alignments[0])</code></pre>
+      <p>Global alignment compares sequences end to end. Local alignment finds a high-scoring matching region. Select a method and scoring model that fit the biological question.</p>`,
+      q:"What does a global alignment compare?", a:["Sequences from end to end","Only the highest-scoring local region","The metadata fields only"], c:0,
+      e:"Global alignment aligns the sequences across their full lengths."
+    },
+    {
+      m:"06 · Alignments", t:"Multiple sequence alignments",
+      d:"Intermediate · 20 min",
+      body:`<p>A multiple sequence alignment (MSA) places several related sequences into columns. Biopython can read and inspect an MSA produced by a suitable alignment program.</p>
+      <pre class="code"><code>from Bio import AlignIO
+
+alignment = AlignIO.read("family.aln", "clustal")
+print("Sequences:", len(alignment))
+print("Alignment length:", alignment.get_alignment_length())
+for record in alignment:
+    print(record.id, record.seq)</code></pre>
+      <p>Do not treat every column as an independent observation. Check sequence selection, homology, gaps and alignment quality before interpreting conservation.</p>`,
+      q:"What does one column of an MSA represent?", a:["Aligned positions across sequences","One complete file","A guaranteed evolutionary event"], c:0,
+      e:"An MSA column contains positions aligned across its included sequences."
+    },
+    {
+      m:"07 · Phylogenetics", t:"Build and inspect a tree",
+      d:"Intermediate · 20 min",
+      body:`<p>Phylogenetic trees represent hypotheses about relationships. Biopython's <code>Bio.Phylo</code> module reads, traverses and writes common tree formats.</p>
+      <pre class="code"><code>from Bio import Phylo
+from io import StringIO
+
+tree_text = "((A:0.1,B:0.2):0.3,C:0.4);"
+tree = Phylo.read(StringIO(tree_text), "newick")
+for terminal in tree.get_terminals():
+    print(terminal.name, tree.distance(tree.root, terminal))</code></pre>
+      <p>Branch lengths and topology depend on the input data and inference method. A displayed tree alone does not establish support or prove a relationship.</p>`,
+      q:"What is a phylogenetic tree best understood as?", a:["A hypothesis about evolutionary relationships","A proof that every branch is certain","A replacement for the input alignment"], c:0,
+      e:"A tree is an inference that should be interpreted with its method and evidence."
+    },
+    {
+      m:"08 · Protein structures", t:"Read a structure file",
+      d:"Intermediate · 20 min",
+      body:`<p>Biopython's <code>Bio.PDB</code> module parses common macromolecular structure formats. Structure files can contain multiple models, chains, residues and atoms.</p>
+      <pre class="code"><code>from Bio.PDB import PDBParser
+
+parser = PDBParser(QUIET=True)
+structure = parser.get_structure("example", "structure.pdb")
+for model in structure:
+    for chain in model:
+        residues = list(chain.get_residues())
+        print(model.id, chain.id, len(residues))</code></pre>
+      <p>Check chain identifiers, alternate locations and missing atoms before interpreting coordinates.</p>`,
+      q:"Which Biopython module handles macromolecular structure files?", a:["Bio.PDB","Bio.Entrez","Bio.SeqIO"], c:0,
+      e:"Bio.PDB provides tools for parsing and working with molecular structures."
+    },
+    {
+      m:"09 · Sequence analysis", t:"Motifs and nucleotide composition",
+      d:"Beginner · 15 min",
+      body:`<p>Simple sequence summaries are useful checks, but they do not replace biological interpretation. Biopython provides helpers such as GC fraction calculation.</p>
+      <pre class="code"><code>from Bio.SeqUtils import gc_fraction
+
+sequence = "ATGCGCGTTA"
+print("GC fraction:", gc_fraction(sequence))
+print("A:", sequence.count("A"))
+print("C:", sequence.count("C"))
+print("G:", sequence.count("G"))
+print("T:", sequence.count("T"))</code></pre>
+      <p>Ambiguous symbols and short sequences can affect summaries. State how ambiguity is handled and compare sequences only when the comparison is meaningful.</p>`,
+      q:"What does GC fraction summarize?", a:["The proportion of G and C bases","The number of genes in an organism","The quality of an alignment"], c:0,
+      e:"GC fraction describes the share of sequence positions represented by G or C."
+    },
+    {
+      m:"09 · Sequence analysis", t:"Validate sequence data",
+      d:"Beginner · 15 min",
+      body:`<p>Validate input early so assumptions are explicit. For a DNA-only example, check the alphabet before calculating a composition.</p>
+      <pre class="code"><code>sequence = "ATGCGT"
+allowed = set("ACGT")
+invalid = set(sequence.upper()) - allowed
+
+if invalid:
+    raise ValueError(f"Unexpected symbols: {sorted(invalid)}")
+
+print("Validated DNA length:", len(sequence))</code></pre>
+      <div class="callout">Real datasets may validly contain ambiguity codes, gaps or lowercase masking. Choose validation rules for the data format and task instead of silently discarding symbols.</div>`,
+      q:"What should a validation rule do with unexpected symbols?", a:["Report them so they can be handled deliberately","Silently remove them in every case","Assume they are biologically meaningless"], c:0,
+      e:"Unexpected symbols need explicit handling based on the input and analysis."
+    },
+    {
+      m:"10 · Reproducible workflows", t:"Write a small test",
+      d:"Beginner · 15 min",
+      body:`<p>Small tests catch mistakes before a larger dataset is processed. Test expected behavior and important edge cases.</p>
+      <pre class="code"><code>from Bio.Seq import Seq
+
+def reverse_complement(sequence):
+    return str(Seq(sequence).reverse_complement())
+
+assert reverse_complement("ATGC") == "GCAT"
+assert reverse_complement("") == ""
+print("Sequence checks passed")</code></pre>
+      <p>For reusable code, put tests in a test suite and run them whenever the code changes. Keep example data small and non-sensitive.</p>`,
+      q:"Why test an empty sequence as well as a normal example?", a:["It checks an important boundary case","It guarantees all input files are valid","It makes tests unnecessary later"], c:0,
+      e:"Boundary cases can expose assumptions that ordinary examples do not."
+    },
+    {
+      m:"10 · Reproducible workflows", t:"Track methods and metadata",
+      d:"Intermediate · 18 min",
+      body:`<p>A result is easier to reproduce when its inputs, software versions and processing choices are recorded.</p>
+      <ul><li>Keep an untouched copy of source data.</li><li>Record source identifiers, dates and checksums where appropriate.</li><li>Track Python and library versions.</li><li>Document parameters, exclusions and assumptions.</li><li>Separate raw, intermediate and final outputs.</li></ul>
+      <pre class="code"><code>import Bio
+import sys
+
+print("Python:", sys.version.split()[0])
+print("Biopython:", Bio.__version__)</code></pre>
+      <p>Do not place patient identifiers, credentials or other confidential information in public examples or repository history.</p>`,
+      q:"Which information supports reproducibility?", a:["Software versions, parameters and source metadata","Only the final plot","An undocumented manual adjustment"], c:0,
+      e:"Recording versions, inputs and decisions lets others understand and repeat the workflow."
+    },
+    {
+      m:"11 · Capstone", t:"Plan a sequence-analysis workflow",
+      d:"Intermediate · 20 min",
+      body:`<p>Bring the course ideas together in a small, auditable workflow.</p>
+      <ol><li>Describe the biological question and expected input format.</li><li>Read a few records and validate IDs, lengths and symbols.</li><li>Calculate a clearly defined summary.</li><li>Write results separately from source files.</li><li>Test the calculation on a tiny known example.</li><li>Record versions, source and limitations.</li></ol>
+      <p>Start with a small representative subset, inspect intermediate results and only then scale up. A reproducible script helps detect processing mistakes; it does not guarantee that the question or interpretation is biologically sound.</p>`,
+      q:"What is a good first step before running a workflow at full scale?", a:["Validate it on a small representative subset","Delete the original data","Skip input checks to save time"], c:0,
+      e:"A small validation run can reveal input and logic issues before expensive processing."
+    },
+    {
+      m:"11 · Capstone", t:"Interpret results responsibly",
+      d:"Intermediate · 15 min",
+      body:`<p>Computational results are evidence to assess, not automatic conclusions. Check whether the method's assumptions, data quality and reference sources fit the question.</p>
+      <h3>Before sharing a result</h3><ul><li>Verify the code and input provenance.</li><li>Report limitations and uncertainty.</li><li>Distinguish observations from interpretations.</li><li>Use appropriate biological and statistical expertise.</li><li>Protect confidential and sensitive data.</li></ul>
+      <div class="callout">Educational examples are not clinical advice. Confirm consequential findings with validated methods and qualified experts.</div>`,
+      q:"What should accompany a computational conclusion?", a:["Methods, limitations and relevant uncertainty","Only a confident-sounding claim","A promise that the result cannot be wrong"], c:0,
+      e:"Responsible interpretation communicates methods and uncertainty, not just a conclusion."
+    }
+  ];
+
+  const elements = {
+    nav: document.getElementById("nav"),
+    search: document.getElementById("search"),
+    content: document.getElementById("content"),
+    lessonCount: document.getElementById("lessonCount"),
+    pct: document.getElementById("pct"),
+    bar: document.getElementById("bar"),
+    count: document.getElementById("count"),
+    progressTrack: document.getElementById("progressTrack"),
+    toast: document.getElementById("toast"),
+    menuToggle: document.getElementById("menuToggle"),
+    mobileBackdrop: document.getElementById("mobileBackdrop"),
+    editor: document.getElementById("pythonCode"),
+    example: document.getElementById("pythonExample"),
+    run: document.getElementById("runPython"),
+    stop: document.getElementById("stopPython"),
+    reset: document.getElementById("resetPython"),
+    clearOutput: document.getElementById("clearPythonOutput"),
+    output: document.getElementById("pythonOutput"),
+    runStatus: document.getElementById("runStatus"),
+    runtimeStatus: document.getElementById("runtimeStatus"),
+    runtimeDot: document.getElementById("runtimeDot"),
+    install: document.getElementById("install")
+  };
+  const examples = {
+    biopython: elements.editor.value,
+    python: "sequence = \"ATGGCCATTGTA\"\ncounts = {base: sequence.count(base) for base in \"ACGT\"}\nprint(\"Length:\", len(sequence))\nprint(\"Counts:\", counts)",
+    fasta: "from Bio import SeqIO\nfrom io import StringIO\n\nfasta_text = \">sample_1\\nATGCGT\\n>sample_2\\nGGCCTA\\n\"\nfor record in SeqIO.parse(StringIO(fasta_text), \"fasta\"):\n    print(record.id, len(record.seq))"
+  };
+  let state = { completed: [], answers: {} };
+  let currentIndex = 0;
+  let worker = null;
+  let running = false;
+  let runFailed = false;
+  let toastTimer = 0;
+  let installPrompt = null;
+
+  function showToast(message) {
+    elements.toast.textContent = message;
+    elements.toast.classList.add("show");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => elements.toast.classList.remove("show"), 2800);
+  }
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("biopythonAcademyProgress") || "{}");
+      if (saved && typeof saved === "object") {
+        state.completed = Array.isArray(saved.completed)
+          ? [...new Set(saved.completed.filter(index => Number.isInteger(index) && index >= 0 && index < lessons.length))]
+          : [];
+        state.answers = {};
+        if (saved.answers && typeof saved.answers === "object") {
+          for (const [key, answer] of Object.entries(saved.answers)) {
+            const index = Number(key);
+            if (Number.isInteger(index) && index >= 0 && index < lessons.length &&
+                Number.isInteger(answer) && answer >= 0 && answer < lessons[index].a.length) {
+              state.answers[index] = answer;
+            }
+          }
+        }
+      }
+    } catch (error) {
+      console.warn("Could not load saved course progress:", error);
+      showToast("Saved progress could not be read; starting a fresh session.");
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem("biopythonAcademyProgress", JSON.stringify(state));
+    } catch (error) {
+      console.warn("Could not save course progress:", error);
+      showToast("Progress could not be saved in this browser.");
+    }
+  }
+
+  function updateProgress() {
+    const completed = new Set(state.completed);
+    const done = completed.size;
+    const percent = Math.round(done / lessons.length * 100);
+    elements.pct.textContent = `${percent}%`;
+    elements.bar.style.width = `${percent}%`;
+    elements.count.textContent = `${done} of ${lessons.length} lessons completed`;
+    elements.progressTrack.setAttribute("aria-valuenow", String(percent));
+  }
+
+  function renderNavigation() {
+    const query = elements.search.value.trim().toLowerCase();
+    const matches = lessons.map((lesson, index) => ({ lesson, index }))
+      .filter(({ lesson }) => `${lesson.m} ${lesson.t}`.toLowerCase().includes(query));
+    elements.lessonCount.textContent = `${matches.length} ${matches.length === 1 ? "lesson" : "lessons"}`;
+    elements.nav.replaceChildren();
+
+    if (!matches.length) {
+      const empty = document.createElement("p");
+      empty.className = "empty";
+      empty.textContent = "No lessons match your search.";
+      elements.nav.append(empty);
+      return;
+    }
+
+    const modules = new Map();
+    for (const match of matches) {
+      if (!modules.has(match.lesson.m)) modules.set(match.lesson.m, []);
+      modules.get(match.lesson.m).push(match);
+    }
+    for (const [moduleName, moduleLessons] of modules) {
+      const section = document.createElement("section");
+      section.className = "module";
+      const heading = document.createElement("h3");
+      heading.textContent = moduleName;
+      section.append(heading);
+      for (const { lesson, index } of moduleLessons) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `lessonlink${index === currentIndex ? " active" : ""}`;
+        button.setAttribute("aria-current", index === currentIndex ? "page" : "false");
+        button.addEventListener("click", () => {
+          currentIndex = index;
+          renderLesson();
+          closeMenu();
+        });
+        const title = document.createElement("span");
+        title.textContent = lesson.t;
+        button.append(title);
+        if (state.completed.includes(index)) {
+          const status = document.createElement("span");
+          status.className = "status";
+          status.setAttribute("aria-label", "Completed");
+          status.textContent = "✓";
+          button.append(status);
+        }
+        section.append(button);
+      }
+      elements.nav.append(section);
+    }
+  }
+
+  function renderQuiz(lesson, index) {
+    const quiz = document.createElement("div");
+    quiz.className = "quiz";
+    const title = document.createElement("div");
+    title.className = "quiz-title";
+    title.textContent = "Quick check";
+    const question = document.createElement("p");
+    question.className = "quiz-question";
+    question.textContent = lesson.q;
+    const feedback = document.createElement("p");
+    feedback.className = "feedback";
+    feedback.setAttribute("aria-live", "polite");
+    const savedAnswer = state.answers[index];
+
+    lesson.a.forEach((answer, answerIndex) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "choice";
+      button.textContent = answer;
+      if (savedAnswer !== undefined) {
+        button.disabled = true;
+        if (answerIndex === lesson.c) button.classList.add("correct");
+        else if (answerIndex === savedAnswer) button.classList.add("wrong");
+      }
+      button.addEventListener("click", () => {
+        state.answers[index] = answerIndex;
+        if (answerIndex === lesson.c && !state.completed.includes(index)) {
+          state.completed.push(index);
+        } else if (answerIndex !== lesson.c) {
+          state.completed = state.completed.filter(completedIndex => completedIndex !== index);
+        }
+        saveState();
+        renderLesson();
+        renderNavigation();
+        updateProgress();
+      });
+      quiz.append(button);
+    });
+
+    if (savedAnswer !== undefined) {
+      const correct = savedAnswer === lesson.c;
+      feedback.className = `feedback ${correct ? "good" : "bad"}`;
+      feedback.textContent = correct ? `Correct. ${lesson.e}` : `Not quite. ${lesson.e}`;
+    }
+    quiz.prepend(question);
+    quiz.prepend(title);
+    quiz.append(feedback);
+    return quiz;
+  }
+
+  function renderLesson() {
+    const lesson = lessons[currentIndex];
+    elements.content.setAttribute("aria-busy", "false");
+    elements.content.replaceChildren();
+
+    const topline = document.createElement("div");
+    topline.className = "lesson-topline";
+    const module = document.createElement("span");
+    module.className = "eyebrow";
+    module.textContent = lesson.m;
+    const position = document.createElement("span");
+    position.className = "lesson-position";
+    position.textContent = `Lesson ${currentIndex + 1} of ${lessons.length}`;
+    topline.append(module, position);
+
+    const title = document.createElement("h2");
+    title.textContent = lesson.t;
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = lesson.d;
+    const body = document.createElement("div");
+    body.innerHTML = lesson.body;
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    const previous = document.createElement("button");
+    previous.type = "button";
+    previous.className = "btn secondary";
+    previous.textContent = "← Previous";
+    previous.disabled = currentIndex === 0;
+    previous.addEventListener("click", () => {
+      currentIndex -= 1;
+      renderLesson();
+      renderNavigation();
+    });
+    const spacer = document.createElement("span");
+    spacer.className = "spacer";
+    const next = document.createElement("button");
+    next.type = "button";
+    next.className = "btn";
+    next.textContent = currentIndex === lessons.length - 1 ? "Course complete" : "Next lesson →";
+    next.disabled = currentIndex === lessons.length - 1;
+    next.addEventListener("click", () => {
+      currentIndex += 1;
+      renderLesson();
+      renderNavigation();
+    });
+    actions.append(previous, spacer, next);
+    elements.content.append(topline, title, meta, body, renderQuiz(lesson, currentIndex), actions);
+    renderNavigation();
+  }
+
+  function closeMenu() {
+    document.body.classList.remove("nav-open");
+    elements.menuToggle.setAttribute("aria-expanded", "false");
+    elements.menuToggle.setAttribute("aria-label", "Open learning path");
+  }
+
+  function setRuntimeStatus(message, ready = false) {
+    elements.runtimeStatus.textContent = message;
+    elements.runtimeDot.style.background = ready ? "var(--good)" : "var(--gold)";
+  }
+
+  function appendOutput(text) {
+    elements.output.textContent += text;
+    elements.output.scrollTop = elements.output.scrollHeight;
+  }
+
+  function finishRun() {
+    running = false;
+    elements.run.disabled = false;
+    elements.stop.disabled = true;
+    elements.runStatus.textContent = runFailed ? "Failed" : "Finished";
+  }
+
+  function handleWorkerMessage(event) {
+    const message = event.data || {};
+    if (message.type === "status") {
+      elements.runStatus.textContent = message.message || "Loading runtime";
+    } else if (message.type === "ready") {
+      setRuntimeStatus(`Python ${message.pythonVersion} · Biopython ${message.biopythonVersion}`, true);
+    } else if (message.type === "started") {
+      elements.runStatus.textContent = "Running";
+    } else if (message.type === "stdout" || message.type === "stderr") {
+      appendOutput(message.text || "");
+    } else if (message.type === "result") {
+      appendOutput(`${message.text}\n`);
+    } else if (message.type === "python-error") {
+      runFailed = true;
+      elements.output.classList.add("error");
+      appendOutput(`${message.text}\n`);
+      elements.runStatus.textContent = "Python error";
+    } else if (message.type === "done") {
+      finishRun();
+    }
+  }
+
+  function getWorker() {
+    if (worker) return worker;
+    worker = new Worker(new URL("./py-worker.mjs", document.baseURI), { type: "module" });
+    worker.addEventListener("message", handleWorkerMessage);
+    worker.addEventListener("error", event => {
+      runFailed = true;
+      elements.output.classList.add("error");
+      appendOutput(`Worker error: ${event.message || "The Python worker failed."}\n`);
+      elements.runStatus.textContent = "Worker error";
+      setRuntimeStatus("Python runtime failed to start");
+      finishRun();
+      worker.terminate();
+      worker = null;
+    });
+    return worker;
+  }
+
+  function runCode() {
+    if (running) return;
+    running = true;
+    runFailed = false;
+    elements.run.disabled = true;
+    elements.stop.disabled = false;
+    elements.runStatus.textContent = "Starting Python";
+    elements.output.classList.remove("error");
+    elements.output.textContent = "";
+    setRuntimeStatus("Starting Python runtime");
+    try {
+      getWorker().postMessage({ type: "run", code: elements.editor.value });
+    } catch (error) {
+      runFailed = true;
+      finishRun();
+      elements.output.classList.add("error");
+      elements.output.textContent = `Could not start Python: ${error.message || error}`;
+      elements.runStatus.textContent = "Could not start";
+      setRuntimeStatus("Python runtime failed to start");
+    }
+  }
+
+  function stopCode() {
+    if (!running) return;
+    if (worker) worker.terminate();
+    worker = null;
+    running = false;
+    elements.run.disabled = false;
+    elements.stop.disabled = true;
+    elements.runStatus.textContent = "Stopped";
+    appendOutput("\nExecution stopped.\n");
+    setRuntimeStatus("Python runtime stopped");
+  }
+
+  function saveEditor() {
+    try {
+      localStorage.setItem("biopythonAcademyCode", elements.editor.value);
+    } catch (error) {
+      console.warn("Could not save editor contents:", error);
+      showToast("Editor contents could not be saved in this browser.");
+    }
+  }
+
+  elements.search.addEventListener("input", renderNavigation);
+  elements.menuToggle.addEventListener("click", () => {
+    const isOpen = document.body.classList.toggle("nav-open");
+    elements.menuToggle.setAttribute("aria-expanded", String(isOpen));
+    elements.menuToggle.setAttribute("aria-label", isOpen ? "Close learning path" : "Open learning path");
+  });
+  elements.mobileBackdrop.addEventListener("click", closeMenu);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
+    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+      event.preventDefault();
+      runCode();
+    }
+  });
+  elements.run.addEventListener("click", runCode);
+  elements.stop.addEventListener("click", stopCode);
+  elements.reset.addEventListener("click", () => {
+    elements.editor.value = examples.biopython;
+    elements.example.value = "biopython";
+    saveEditor();
+  });
+  elements.clearOutput.addEventListener("click", () => {
+    elements.output.textContent = "";
+    elements.output.classList.remove("error");
+    elements.runStatus.textContent = "Output cleared";
+  });
+  elements.example.addEventListener("change", () => {
+    elements.editor.value = examples[elements.example.value];
+    saveEditor();
+  });
+  elements.editor.addEventListener("input", saveEditor);
+
+  try {
+    const savedCode = localStorage.getItem("biopythonAcademyCode");
+    if (savedCode !== null) elements.editor.value = savedCode;
+  } catch (error) {
+    console.warn("Could not load editor contents:", error);
+    showToast("Saved editor contents could not be read.");
+  }
+
+  loadState();
+  updateProgress();
+  renderLesson();
+
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+    elements.install.classList.remove("hide");
+  });
+  elements.install.addEventListener("click", async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    elements.install.classList.add("hide");
+  });
+  window.addEventListener("appinstalled", () => {
+    installPrompt = null;
+    elements.install.classList.add("hide");
+    showToast("BioPython Academy installed.");
+  });
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    navigator.serviceWorker.register("./sw.js").catch(error => {
+      console.warn("Service worker registration failed:", error);
+      showToast("Offline support could not be enabled.");
+    });
+  }
+})();
+</script>
+</body>
+</html>

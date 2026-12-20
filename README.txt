@@ -1,19 +1,39 @@
-BioPython Academy — Pyodide worker fix
+BioPython Academy
+=================
 
-Files in this package:
-- py-worker.mjs: new ES-module Web Worker that loads Pyodide 0.314.8 and Biopython which is really we are trying to work worth to use it. 
-we are continuously working
-- sw.js: updated app-shell service worker; cache version v4 includes py-worker.mjs.
-- index-worker-patch.txt: exact changes needed in the existing index.html.
+A static, browser-based learning course with 20 lessons, quizzes, local
+progress saving, and an in-browser Python workspace powered by Pyodide.
 
-Repository placement:
-Put py-worker.mjs, index.html and sw.js together in the repository root.
+Run locally
+-----------
 
-Important:
-The GitHub repository update attempt was blocked by repository integration
-permissions, so these files have not been committed to GitHub automatically.
-You need to apply the index.html patch and upload the two replacement files.
+Serve this directory over HTTP (service workers do not work from file URLs):
 
-The first run still requires an internet connection to download the Pyodide
-runtime and Biopython package. The service worker caches the local worker file,
-not the external Pyodide CDN runtime.
+    python3 -m http.server 8000
+
+Open http://localhost:8000/ in a modern browser. The first Python run requires
+an internet connection to download Pyodide and Biopython. The Python worker
+tries the jsDelivr primary and mirror CDNs. Python code runs in a browser
+worker; lesson progress, quiz answers and editor contents are saved only in
+the current browser's local storage.
+
+GitHub Pages
+------------
+
+To publish the static site, open the repository's Settings > Pages, choose
+Deploy from a branch, select the main branch and the root folder, then save.
+The configured project URL is:
+
+    https://prakarshbro-debug.github.io/BIOPYTHON-Kit/
+
+The site must be published over HTTPS for install and service-worker features.
+The first runtime setup still needs network access; the service worker caches
+the app shell, not the Pyodide CDN runtime.
+
+Files
+-----
+
+- index.html: course content, quizzes, progress and Python workspace
+- py-worker.mjs: ES-module worker that loads Pyodide 314.0.8 and Biopython
+- sw.js: app-shell service worker and cache version
+- manifest.webmanifest and icon.svg: installable web-app metadata and icon
