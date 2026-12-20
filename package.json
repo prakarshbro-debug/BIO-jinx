@@ -1,0 +1,16 @@
+
+{
+  "name": "biopython-academy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BioPython Academy - Interactive Bioinformatics Learning Platform",
+  "scripts": {
+    "start": "vite --host 0.0.0.0",
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
