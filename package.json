@@ -1,5 +1,4 @@
-{
-  "name": "biopython-academy",
+name": "biopython-academy",
   "version": "1.0.0",
   "private": true,
   "description": "BioPython Academy - Interactive Bioinformatics Learning Platform",
