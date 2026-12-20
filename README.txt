@@ -36,5 +36,18 @@ Files
 
 - index.html: course content, quizzes, progress and Python workspace
 - py-worker.mjs: ES-module worker that loads Pyodide 314.0.8 and Biopython
+- biopython_toolkit.py: reusable FASTA/FASTQ parsing, DNA/RNA composition,
+  motif-search and optional NCBI BLAST API helpers
 - sw.js: app-shell service worker and cache version
 - manifest.webmanifest and icon.svg: installable web-app metadata and icon
+
+Python module
+-------------
+
+The standalone `biopython_toolkit.py` module requires Biopython. It can parse
+FASTA/FASTQ files and report sequence length and GC percentage:
+
+    python biopython_toolkit.py sequences.fasta --motif ATG
+
+Its `blast_search()` function submits a query to NCBI BLAST over the network;
+this is an explicit API call and is not run by the local analysis command.
