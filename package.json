@@ -1,6 +1,7 @@
 {
   "name": "biopython-academy",
   "version": "1.0.0",
+  "type": "module",
   "private": true,
   "description": "BioPython Academy - Interactive Bioinformatics Learning Platform",
   "scripts": {
