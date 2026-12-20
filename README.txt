@@ -29,6 +29,7 @@ The configured project URL is:
 The site must be published over HTTPS for install and service-worker features.
 The first runtime setup still needs network access; the service worker caches
 the app shell, not the Pyodide CDN runtime.
+Here we are trying our best 
 
 Files
 -----
