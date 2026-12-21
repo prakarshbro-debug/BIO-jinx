@@ -1,14 +1,12 @@
 "use strict";
 
-/* BioPython Academy app-shell service worker.
+/* BioPython Kit app-shell service worker.
    Bump CACHE_NAME whenever any app-shell file changes. */
 const CACHE_PREFIX = "biopython-academy-";
-const CACHE_NAME = `${CACHE_PREFIX}v7`;
+const CACHE_NAME = `${CACHE_PREFIX}v9`;
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./manifest.webmanifest",
-  "./icon.svg",
   "./py-worker.mjs"
 ];
 
@@ -52,7 +50,7 @@ self.addEventListener("fetch", event => {
       } catch (error) {
         return (await caches.match(request)) ||
           (await caches.match("./index.html")) ||
-          new Response("BioPython Academy is unavailable offline.", {
+          new Response("BioPython Kit is unavailable offline.", {
             status: 503,
             headers: { "Content-Type": "text/plain; charset=utf-8" }
           });

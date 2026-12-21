@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "BioPython Academy",
-  "short_name": "BioPython",
-  "description": "A guided, beginner-to-advanced BioPython learning academy.",
+  "name": "BioPython Kit",
+  "short_name": "BioPython Kit",
+  "description": "A browser-based bioinformatics coding and tools workspace.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f3f7f9",
-  "theme_color": "#102a43",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
   "icons": [
     {
       "src": "./icon.svg",
