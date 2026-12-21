@@ -1,12 +1,12 @@
 {
-  "name": "biopython-academy",
+  "name": "biopython-kit",
   "version": "1.0.0",
   "type": "module",
   "private": true,
-  "description": "BioPython Academy - Interactive Bioinformatics Learning Platform",
+  "description": "Browser-based BioPython coding and bioinformatics tools workspace",
   "scripts": {
-    "start": "vite --host 0.0.0.0",
-    "dev": "vite --host 0.0.0.0",
+    "start": "vite --host 127.0.0.1",
+    "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy"
