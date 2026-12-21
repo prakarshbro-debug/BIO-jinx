@@ -1,4 +1,4 @@
-# BioPython Kit
+# BIO-jinx
 
 A browser-based bioinformatics toolkit focused on coding and interactive tools:
 
@@ -36,7 +36,7 @@ npm start
 
 Build the static app with `npm run build`.
 
-The standalone `biopython_toolkit.py` module also provides FASTA/FASTQ parsing,
+The standalone `biojinx' module also provides FASTA/FASTQ parsing,
 sequence summaries, motif search, and an optional NCBI BLAST helper. Install
 Biopython in your Python environment to use it:
 
