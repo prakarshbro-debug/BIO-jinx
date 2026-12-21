@@ -1,8 +1,8 @@
 "use strict";
 
-/* BioPython Kit app-shell service worker.
+/* BIO-jinx app-shell service worker.
    Bump CACHE_NAME whenever any app-shell file changes. */
-const CACHE_PREFIX = "biopython-academy-";
+const CACHE_PREFIX = "bio-jinx-";
 const CACHE_NAME = `${CACHE_PREFIX}v9`;
 const APP_SHELL = [
   "./",
@@ -50,7 +50,7 @@ self.addEventListener("fetch", event => {
       } catch (error) {
         return (await caches.match(request)) ||
           (await caches.match("./index.html")) ||
-          new Response("BioPython Kit is unavailable offline.", {
+          new Response("BIO-jinx is unavailable offline.", {
             status: 503,
             headers: { "Content-Type": "text/plain; charset=utf-8" }
           });

@@ -36,11 +36,11 @@ npm start
 
 Build the static app with `npm run build`.
 
-The standalone `biojinx' module also provides FASTA/FASTQ parsing,
+The standalone `biojinx` module also provides FASTA/FASTQ parsing,
 sequence summaries, motif search, and an optional NCBI BLAST helper. Install
 Biopython in your Python environment to use it:
 
 ```sh
 python -m pip install biopython
-python biopython_toolkit.py --help
+python biojinx.py --help
 ```

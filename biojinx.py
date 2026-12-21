@@ -11,7 +11,7 @@ Examples:
     print(find_motifs(records[0].seq, "ATG"))
     hits = blast_search(records[0].seq, email="you@example.org")
 
-Run ``python biopython_toolkit.py --help`` for the command-line interface.
+Run ``python biojinx.py --help`` for the command-line interface.
 """
 
 from __future__ import annotations

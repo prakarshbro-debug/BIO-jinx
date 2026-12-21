@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#090b10">
   <meta name="description" content="A browser-based bioinformatics coding toolkit with Python, Pandas, sequence utilities, Linux-style file tools, and a toy protein-folding simulator.">
   <meta name="color-scheme" content="dark">
-  <title>BioPython Kit — Lab workspace</title>
+  <title>BIO-jinx — Lab workspace</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <style>
@@ -205,9 +205,9 @@
 </head>
 <body>
   <header class="app-header">
-    <a class="brand" href="#" aria-label="BioPython Kit home" data-open="overview">
+    <a class="brand" href="#" aria-label="BIO-jinx home" data-open="overview">
       <span class="brand-mark" aria-hidden="true">B_</span>
-      <span>BioPython Kit<small>Computational biology workspace</small></span>
+      <span>BIO-jinx<small>Computational biology workspace</small></span>
     </a>
     <div class="header-right">
       <span><i class="status-dot" id="headerDot"></i><span id="headerStatus">Tools ready</span></span>
@@ -447,7 +447,7 @@ print(df.describe(include="all").to_string())`,
 
     function readSettings() {
       try {
-        const saved = JSON.parse(localStorage.getItem("biopythonKitSettings") || "{}");
+        const saved = JSON.parse(localStorage.getItem("bioJinxSettings") || "{}");
         return {
           accent: /^#[0-9a-f]{6}$/i.test(saved.accent) ? saved.accent : defaultSettings.accent,
           theme: saved.theme === "carbon" ? "carbon" : "black",
@@ -485,7 +485,7 @@ print(df.describe(include="all").to_string())`,
       };
       applySettings();
       try {
-        localStorage.setItem("biopythonKitSettings", JSON.stringify(settings));
+        localStorage.setItem("bioJinxSettings", JSON.stringify(settings));
       } catch (error) {
         console.warn("Could not save appearance settings:", error);
         toast("Appearance settings could not be saved in this browser.");
@@ -581,7 +581,7 @@ print(df.describe(include="all").to_string())`,
     $("settingsReset").addEventListener("click", () => {
       settings = { ...defaultSettings };
       applySettings();
-      try { localStorage.setItem("biopythonKitSettings", JSON.stringify(settings)); }
+      try { localStorage.setItem("bioJinxSettings", JSON.stringify(settings)); }
       catch (error) { console.warn("Could not save appearance settings:", error); }
       toast("Default appearance restored.");
     });
@@ -687,7 +687,7 @@ print(df.describe(include="all").to_string())`,
       saveCode();
     });
     function saveCode() {
-      try { localStorage.setItem("biopythonKitCode", $("pythonCode").value); }
+      try { localStorage.setItem("bioJinxCode", $("pythonCode").value); }
       catch (error) { console.warn("Could not save editor content:", error); }
     }
     $("pythonCode").addEventListener("input", saveCode);
@@ -699,7 +699,7 @@ print(df.describe(include="all").to_string())`,
     });
     $("pythonCode").value = templates.bio;
     try {
-      const saved = localStorage.getItem("biopythonKitCode");
+      const saved = localStorage.getItem("bioJinxCode");
       if (saved !== null) $("pythonCode").value = saved;
     } catch (error) { console.warn("Could not restore editor content:", error); }
 
