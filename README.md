@@ -43,9 +43,9 @@ supported browser. When the browser offers installation, use **Install app**
 in the header or the browser's install menu. The app can then open in its own
 window and works from the app launcher.
 
-This repository includes a GitHub Actions workflow that builds the app and
-publishes it to GitHub Pages. After merging to `main`, enable Pages in the
-repository settings and choose **GitHub Actions** as the source.
+The GitHub Actions workflow builds and publishes the app to GitHub Pages when
+changes are pushed to `main`. In a supported browser, use the app's **Install**
+button or the browser menu. On iPhone or iPad, use **Share → Add to Home Screen**.
 
 The standalone `biojinx` module also provides FASTA/FASTQ parsing,
 sequence summaries, motif search, and an optional NCBI BLAST helper. Install
