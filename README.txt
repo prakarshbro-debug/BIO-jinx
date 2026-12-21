@@ -1,6 +1,6 @@
 BioPython Academy
 =================
-
+THESE ARE SUPPOSED FUNCTION SHOULD WORK PROPERLY, NOT GUARANTEES 
 A static, browser-based learning course with 20 lessons, quizzes, local
 progress saving, and an in-browser Python workspace powered by Pyodide.
 
