@@ -3,7 +3,7 @@ name: Deploy toolkit to GitHub Pages
 on:
   push:
     branches:
-      - toolkit-upgrade
+      - main
   workflow_dispatch:
 
 permissions:
