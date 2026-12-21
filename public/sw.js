@@ -3,10 +3,14 @@
 /* BIO-jinx app-shell service worker.
    Bump CACHE_NAME whenever any app-shell file changes. */
 const CACHE_PREFIX = "bio-jinx-";
-const CACHE_NAME = `${CACHE_PREFIX}v10`;
+const CACHE_NAME = `${CACHE_PREFIX}v11`;
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./manifest.webmanifest",
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
   "./py-worker.mjs"
 ];
 

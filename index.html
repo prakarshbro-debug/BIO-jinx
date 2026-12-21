@@ -9,6 +9,7 @@
   <title>BIO-jinx — Lab workspace</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
   <style>
     :root {
       color-scheme: dark;
@@ -1087,6 +1088,11 @@ print(df.describe(include="all").to_string())`;
     renderFold(initialWalk(mapProtein($("proteinSequence").value)),mapProtein($("proteinSequence").value));
     window.addEventListener("beforeinstallprompt",event=>{
       event.preventDefault(); installPrompt=event; $("install").style.display="inline-block";
+    });
+    window.addEventListener("appinstalled",()=>{
+      installPrompt=null;
+      $("install").style.display="none";
+      $("headerStatus").textContent="Installed";
     });
     $("install").addEventListener("click",async()=>{
       if(!installPrompt)return;

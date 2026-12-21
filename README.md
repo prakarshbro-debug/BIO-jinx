@@ -36,6 +36,17 @@ npm start
 
 Build the static app with `npm run build`.
 
+## Install as a browser app
+
+Open the deployed GitHub Pages or HTTPS site in Chrome, Edge, or another
+supported browser. When the browser offers installation, use **Install app**
+in the header or the browser's install menu. The app can then open in its own
+window and works from the app launcher.
+
+This repository includes a GitHub Actions workflow that builds the app and
+publishes it to GitHub Pages. After merging to `main`, enable Pages in the
+repository settings and choose **GitHub Actions** as the source.
+
 The standalone `biojinx` module also provides FASTA/FASTQ parsing,
 sequence summaries, motif search, and an optional NCBI BLAST helper. Install
 Biopython in your Python environment to use it:
