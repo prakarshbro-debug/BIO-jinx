@@ -3,7 +3,7 @@
 /* BIO-jinx app-shell service worker.
    Bump CACHE_NAME whenever any app-shell file changes. */
 const CACHE_PREFIX = "bio-jinx-";
-const CACHE_NAME = `${CACHE_PREFIX}v11`;
+const CACHE_NAME = `${CACHE_PREFIX}v12`;
 const APP_SHELL = [
   "./",
   "./index.html",
