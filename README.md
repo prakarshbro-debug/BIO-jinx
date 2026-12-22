@@ -7,6 +7,7 @@ A browser-based bioinformatics toolkit focused on coding and interactive tools:
 - In-app Linux-style file commands for the included FASTA and CSV fixtures.
 - DNA/RNA analysis, overlapping motif search, and codon translation.
 - FASTA/FASTQ parser with record, GC, and Phred-quality summaries.
+- Local VCF variant analysis with SNV, indel, MNV, transition/transversion, INFO, and sample-genotype summaries.
 - Colored 2D hydrophobic-polar protein-folding toy simulation.
 - Animated overview particles and persistent color, theme, density, and motion settings.
 

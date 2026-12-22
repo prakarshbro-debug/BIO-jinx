@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090b10">
-  <meta name="description" content="A browser-based bioinformatics coding toolkit with Python, Pandas, sequence utilities, Linux-style file tools, and a toy protein-folding simulator.">
+  <meta name="description" content="A browser-based bioinformatics coding toolkit with Python, Pandas, sequence utilities, VCF variant analysis, Linux-style file tools, and a toy protein-folding simulator.">
   <meta name="color-scheme" content="dark">
   <title>BIO-jinx — Lab workspace</title>
   <link rel="manifest" href="./manifest.webmanifest">
@@ -46,6 +46,7 @@
     .nav-item[data-view="linux"] .nav-icon { color:var(--orange); }
     .nav-item[data-view="protein"] .nav-icon { color:var(--pink); }
     .nav-item[data-view="sequence"] .nav-icon { color:var(--cyan); }
+    .nav-item[data-view="variant"] .nav-icon { color:var(--red); }
     .sidebar-note { margin:24px 8px 0; padding:12px 10px; border-top:1px solid var(--line); color:#697587; font-size:10px; line-height:1.65; }
     .main { min-width:0; padding:29px clamp(18px,4vw,54px) 48px; }
     .page { width:min(1120px,100%); margin:0 auto; }
@@ -72,6 +73,7 @@
     .tool-card[data-open="linux"] .card-icon { color:var(--orange); background:#302317; }
     .tool-card[data-open="protein"] .card-icon { color:var(--pink); background:#2c1822; }
     .tool-card[data-open="sequence"] .card-icon { color:var(--cyan); background:#14262b; }
+    .tool-card[data-open="variant"] .card-icon { color:var(--red); background:#2a1719; }
     .tool-card h2 { font-size:14px; }
     .tool-card p { margin:5px 0 0; font-size:11px; }
     .section-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:27px 0 12px; }
@@ -144,6 +146,11 @@
     .sim-legend { display:flex; align-items:center; gap:15px; flex-wrap:wrap; padding:10px 13px; border-top:1px solid var(--line); color:var(--muted); font:9px var(--mono); }
     .legend-dot { display:inline-block; width:8px; height:8px; margin-right:5px; border-radius:50%; }
     .notice { margin:0 18px 18px; padding:10px 12px; border:1px solid #4d3424; border-radius:9px; background:#1b140f; color:#d9b791; font-size:10px; }
+    .variant-table { width:100%; border-collapse:collapse; font:10px/1.45 var(--mono); }
+    .variant-table th,.variant-table td { padding:7px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .variant-table th { color:var(--muted); font-size:8px; text-transform:uppercase; letter-spacing:.6px; }
+    .variant-table td { color:#cbd4e1; }
+    .variant-table-wrap { max-height:330px; overflow:auto; }
     .toast { position:fixed; right:19px; bottom:19px; max-width:min(400px,calc(100vw - 38px)); padding:10px 13px; border:1px solid var(--line); border-radius:9px; background:#1c2430; color:var(--ink); box-shadow:0 12px 35px #0009; opacity:0; transform:translateY(7px); pointer-events:none; transition:.18s; z-index:50; font-size:11px; }
     .toast.show { opacity:1; transform:none; }
     .hidden { display:none!important; }
@@ -237,6 +244,7 @@
         <button class="nav-item" type="button" data-view="pandas"><span class="nav-icon">▦</span><span class="nav-text">Pandas data lab</span></button>
         <button class="nav-item" type="button" data-view="linux"><span class="nav-icon">&gt;_</span><span class="nav-text">Linux file terminal</span></button>
         <button class="nav-item" type="button" data-view="sequence"><span class="nav-icon">↗</span><span class="nav-text">Sequence tools</span></button>
+        <button class="nav-item" type="button" data-view="variant"><span class="nav-icon">Vx</span><span class="nav-text">Variant analysis</span></button>
         <button class="nav-item" type="button" data-view="protein"><span class="nav-icon">◉</span><span class="nav-text">Protein simulation</span></button>
       </nav>
       <p class="sidebar-note">Tools are integrated in this app. The Linux-style terminal reads included files; it does not run commands on the host operating system.</p>
@@ -247,15 +255,16 @@
           <canvas id="particleCanvas" aria-hidden="true"></canvas>
           <div class="eyebrow">Bioinformatics / Workbench</div>
           <h1>Build. Run. Inspect.</h1>
-          <p>One focused toolkit for writing Python, analyzing biological tables, working with sequence data, and exploring a simplified protein-folding model.</p>
-          <div class="tag-row"><span class="tag">PYTHON + BIOPYTHON</span><span class="tag">PANDAS</span><span class="tag">LINUX-STYLE CLI</span><span class="tag">MOLECULAR SIMULATION</span></div>
+          <p>One focused toolkit for writing Python, analyzing biological tables, working with sequence data, inspecting genetic variants, and exploring a simplified protein-folding model.</p>
+          <div class="tag-row"><span class="tag">PYTHON + BIOPYTHON</span><span class="tag">PANDAS</span><span class="tag">LINUX-STYLE CLI</span><span class="tag">VARIANT ANALYSIS</span><span class="tag">MOLECULAR SIMULATION</span></div>
         </div>
-        <div class="section-heading"><h2>Open a tool</h2><span>TOOLS / 05</span></div>
+        <div class="section-heading"><h2>Open a tool</h2><span>TOOLS / 06</span></div>
         <div class="tool-grid">
           <button class="tool-card" type="button" data-open="python"><span class="card-icon">Py</span><h2>Python console</h2><p>Write and run Python with Biopython and Pandas in a browser worker.</p></button>
           <button class="tool-card" type="button" data-open="pandas"><span class="card-icon">▦</span><h2>Pandas data lab</h2><p>Load CSV text, inspect columns, missing values, and descriptive statistics.</p></button>
           <button class="tool-card" type="button" data-open="linux"><span class="card-icon">&gt;_</span><h2>Linux file terminal</h2><p>Explore bundled sample files with familiar, read-only shell commands.</p></button>
           <button class="tool-card" type="button" data-open="sequence"><span class="card-icon">↗</span><h2>Sequence tools</h2><p>Parse FASTA/FASTQ, analyze nucleotide composition, search motifs, and translate.</p></button>
+          <button class="tool-card" type="button" data-open="variant"><span class="card-icon">Vx</span><h2>Variant analysis engine</h2><p>Parse VCF records, summarize variant classes, alleles, depth, frequency, and genotype data.</p></button>
           <button class="tool-card" type="button" data-open="protein"><span class="card-icon">◉</span><h2>Protein simulation</h2><p>Optimize a colored 2D lattice-chain model using hydrophobic contacts.</p></button>
         </div>
         <div class="section-heading"><h2>Local workspace</h2><span>NO ACCOUNT REQUIRED</span></div>
@@ -368,6 +377,48 @@
         </section>
       </section>
 
+      <section class="page" data-page="variant" hidden>
+        <div class="eyebrow">Genomics / Variant analysis</div><h1>Variant analysis engine</h1>
+        <p class="page-intro">Inspect VCF records locally. The engine summarizes allele patterns and available annotation fields without uploading data or inferring clinical significance.</p>
+        <section class="panel">
+          <div class="panel-head"><div><h2>Variant call format input</h2><p>Paste VCF text or open a .vcf/.vcf.gz text file.</p></div><span class="runtime" style="color:var(--red)">LOCAL / VCF</span></div>
+          <div class="form-grid">
+            <div class="subpanel">
+              <div class="bar"><label for="variantInput">VCF / TEXT</label><label for="variantFile" class="cmd-chip">Open .vcf file</label></div>
+              <div class="form-body">
+                <input id="variantFile" type="file" accept=".vcf,.txt,text/plain" class="hidden">
+                <textarea class="field tall" id="variantInput" spellcheck="false" aria-label="VCF variant records"></textarea>
+                <div class="actions" style="padding:0;border:0">
+                  <button class="btn" style="background:var(--red);color:#1d090b" type="button" id="analyzeVariants">Analyze variants</button>
+                  <button class="btn secondary" type="button" id="loadVariantExample">Load example</button>
+                  <button class="btn secondary" type="button" id="downloadVariants" disabled>Download CSV</button>
+                </div>
+              </div>
+            </div>
+            <div class="subpanel">
+              <div class="bar"><strong>ANALYSIS SUMMARY</strong><span class="bar-status" id="variantStatus">Ready</span></div>
+              <div class="form-body">
+                <div class="metric-row">
+                  <div class="metric"><small>Records</small><strong id="variantCount">—</strong></div>
+                  <div class="metric green"><small>SNVs</small><strong id="variantSnv">—</strong></div>
+                  <div class="metric purple"><small>Indels</small><strong id="variantIndel">—</strong></div>
+                </div>
+                <div class="result-box" id="variantSummary" style="min-height:112px" aria-live="polite">VCF records, mutation classes, and key INFO values will appear here.</div>
+              </div>
+            </div>
+          </div>
+          <div class="panel-head" style="padding-top:0">
+            <div style="width:100%">
+              <h3>Variant records</h3>
+              <div class="variant-table-wrap" id="variantTableWrap">
+                <div class="result-box" id="variantTable" aria-live="polite">No records analyzed.</div>
+              </div>
+            </div>
+          </div>
+          <div class="notice"><strong>Interpretation:</strong> this is a local structural and frequency summary, not a clinical diagnosis or pathogenicity prediction. Review INFO/FORMAT metadata and reference assemblies with the appropriate domain tools.</div>
+        </section>
+      </section>
+
       <section class="page" data-page="protein" hidden>
         <div class="eyebrow">Molecules / Structure lab</div><h1>Protein folding simulation</h1>
         <p class="page-intro">Explore how a hydrophobic-contact energy rule can shape a chain on a 2D square lattice.</p>
@@ -426,6 +477,19 @@ print(df.describe(include="all").to_string())`,
     };
     const sampleCsv = "sample,organism,reads,gc_percent\nsample_01,Arabidopsis,1200,36.4\nsample_02,Arabidopsis,980,38.1\nsample_03,Yeast,1550,41.2\nsample_04,Yeast,,39.8\n";
     const sampleFasta = ">seq_alpha demo DNA\nATGCGTACCGTTAGC\n>seq_beta demo DNA\nGGCCTATGACCT\n";
+    const sampleVcf = `##fileformat=VCFv4.2
+##reference=GRCh38
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Combined depth">
+##INFO=<ID=AF,Number=A,Type=Float,Description="Allele frequency">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SAMPLE_A	SAMPLE_B
+chr1	10150	rs123	A	G	99	PASS	DP=42;AF=0.18	GT:DP	0/1:38	0/0:41
+chr1	10291	.	AT	A	87	PASS	DP=31;AF=0.09	GT:DP	0/1:29	0/0:30
+chr2	55420	rs456	G	C	64	PASS	DP=55;AF=0.42	GT:DP	1/1:52	0/1:27
+chr2	80015	.	TG	TGA	41	LowDP	DP=8	GT:DP	./.:8	0/1:7
+chrX	90001	rs789	C	T	72	PASS	DP=66;AF=0.23	GT:DP	0/1:61	0/1:65
+`;
     const sampleFiles = {
       "README.txt": "sample-project — local demo files\n\nTry: ls data\nTry: head -n 3 data/samples.csv\nTry: grep sample data/samples.csv\n",
       "data/sequences.fasta": ">seq_alpha | demo nucleotide sequence\nATGCGTACCGTTAGC\n>seq_beta | demo nucleotide sequence\nGGCCTATGACCT\n",
@@ -895,6 +959,168 @@ print(df.describe(include="all").to_string())`;
       }
     });
     parseRecords();
+
+    let variantCsv = "";
+
+    function parseVcfInfo(infoText) {
+      const info = {};
+      if (!infoText || infoText === ".") return info;
+      infoText.split(";").forEach(entry => {
+        if (!entry) return;
+        const equals = entry.indexOf("=");
+        if (equals === -1) info[entry] = true;
+        else info[entry.slice(0, equals)] = entry.slice(equals + 1);
+      });
+      return info;
+    }
+
+    function classifyVariant(ref, alt) {
+      const alternatives = alt.split(",").filter(value => value && value !== ".");
+      if (!alternatives.length) return { type:"No alternate", ti:0, tv:0 };
+      const types = alternatives.map(value => {
+        if (value.length === 1 && ref.length === 1) {
+          if (/[ACGT]/.test(ref) && /[ACGT]/.test(value)) {
+            return "SNV";
+          }
+          return "MNV";
+        }
+        if (value.length !== ref.length) return "INDEL";
+        return "MNV";
+      });
+      let ti = 0, tv = 0;
+      alternatives.forEach(value => {
+        if (ref.length === 1 && value.length === 1) {
+          const pair = ref + value;
+          if ((ref === "A" && value === "G") || (ref === "G" && value === "A") ||
+              (ref === "C" && value === "T") || (ref === "T" && value === "C")) ti++;
+          else tv++;
+        }
+      });
+      const uniqueTypes = [...new Set(types)];
+      return { type:uniqueTypes.length === 1 ? uniqueTypes[0] : "Mixed", ti, tv };
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      })[character]);
+    }
+
+    function parseVariants() {
+      try {
+        const text = $("variantInput").value.replace(/\r/g, "");
+        if (!text.trim()) throw new Error("Paste VCF text or open a VCF file.");
+        const lines = text.split("\n").filter(line => line.trim());
+        const headerLine = lines.find(line => line.startsWith("#CHROM"));
+        let sampleNames = [];
+        if (headerLine) sampleNames = headerLine.split("\t").slice(9);
+        const records = [];
+        for (let index=0; index<lines.length; index++) {
+          const line = lines[index];
+          if (!line || line.startsWith("#")) continue;
+          const fields = line.split("\t");
+          if (fields.length < 8) throw new Error(`Record line ${index+1} does not contain the minimum 8 VCF columns.`);
+          const [chrom,pos,id,ref,alt,qual,filter,infoText,...sampleFields] = fields;
+          if (!/^\d+$/.test(pos)) throw new Error(`Invalid POS value "${pos}" on record line ${index+1}.`);
+          const classification = classifyVariant(ref.toUpperCase(), alt.toUpperCase());
+          const info = parseVcfInfo(infoText);
+          const format = fields[8] && fields[8] !== "." ? fields[8].split(":") : [];
+          const genotypes = sampleNames.map((name, sampleIndex) => {
+            const values = (sampleFields[sampleIndex + 1] || "").split(":");
+            const formatValues = {};
+            format.forEach((key, formatIndex) => { formatValues[key] = values[formatIndex] || "."; });
+            return { name, gt:formatValues.GT || ".", dp:formatValues.DP || ".", ad:formatValues.AD || ".", formatValues };
+          });
+          records.push({
+            chrom, pos:Number(pos), id:id === "." ? "—" : id,
+            ref:ref.toUpperCase(), alt:alt.toUpperCase(), qual:qual === "." ? "—" : qual,
+            filter:filter === "." ? "Unfiltered" : filter,
+            type:classification.type, ti:classification.ti, tv:classification.tv,
+            dp:info.DP ?? "—", af:info.AF ?? "—", info,
+            genotypes
+          });
+        }
+        if (!records.length) throw new Error("No variant records were found.");
+
+        const snvs = records.filter(record => record.type === "SNV").length;
+        const indels = records.filter(record => record.type === "INDEL").length;
+        const transitions = records.reduce((sum, record) => sum + record.ti, 0);
+        const transversions = records.reduce((sum, record) => sum + record.tv, 0);
+        const passCount = records.filter(record => record.filter.toUpperCase() === "PASS").length;
+        const types = records.reduce((counts, record) => {
+          counts[record.type] = (counts[record.type] || 0) + 1;
+          return counts;
+        }, {});
+        const chromosomes = [...new Set(records.map(record => record.chrom))];
+
+        $("variantCount").textContent = String(records.length);
+        $("variantSnv").textContent = String(snvs);
+        $("variantIndel").textContent = String(indels);
+        $("variantStatus").textContent = `${records.length} parsed`;
+        $("variantSummary").textContent =
+          `Records: ${records.length}\nPASS: ${passCount}  |  Filtered: ${records.length-passCount}\n` +
+          `Chromosomes: ${chromosomes.join(", ")}\n` +
+          `Classes: ${Object.entries(types).map(([name,count]) => `${name} ${count}`).join(" · ") || "None"}\n` +
+          `Transitions: ${transitions}  |  Transversions: ${transversions}` +
+          (transversions ? `  |  Ti/Tv ${(transitions/transversions).toFixed(2)}` : "");
+
+        const tableRows = records.slice(0, 500).map(record => {
+          const genotypes = record.genotypes.length
+            ? record.genotypes.map(sample => `${sample.name}:${sample.gt}${sample.dp === "." ? "" : `(${sample.dp})`}`).join("<br>")
+            : "—";
+          return `<tr><td>${escapeHtml(record.chrom)}</td><td>${record.pos}</td><td>${escapeHtml(record.id)}</td><td>${escapeHtml(record.ref)} &gt; ${escapeHtml(record.alt)}</td><td>${escapeHtml(record.type)}</td><td>${escapeHtml(record.qual)}</td><td>${escapeHtml(record.filter)}</td><td>${escapeHtml(record.af)}</td><td>${escapeHtml(record.dp)}</td><td>${genotypes}</td></tr>`;
+        }).join("");
+        $("variantTableWrap").innerHTML = `<table class="variant-table"><thead><tr><th>Chr</th><th>Pos</th><th>ID</th><th>Alleles</th><th>Class</th><th>Qual</th><th>Filter</th><th>AF</th><th>DP</th><th>Samples:GT(DP)</th></tr></thead><tbody>${tableRows}</tbody></table>` +
+          (records.length > 500 ? `<div class="footnote">Showing the first 500 of ${records.length} records.</div>` : "");
+
+        const csvRows = [["chrom","pos","id","ref","alt","type","qual","filter","AF","DP"]];
+        records.forEach(record => csvRows.push([record.chrom,record.pos,record.id,record.ref,record.alt,record.type,record.qual,record.filter,record.af,record.dp]));
+        variantCsv = csvRows.map(row => row.map(value => `"${String(value).replace(/"/g,'""')}"`).join(",")).join("\n");
+        $("downloadVariants").disabled = false;
+      } catch (error) {
+        $("variantStatus").textContent = "Input error";
+        $("variantSummary").textContent = error.message || String(error);
+        $("variantCount").textContent = "—";
+        $("variantSnv").textContent = "—";
+        $("variantIndel").textContent = "—";
+        $("downloadVariants").disabled = true;
+        variantCsv = "";
+        $("variantTableWrap").innerHTML = `<div class="result-box" id="variantTable" aria-live="polite">No records analyzed.</div>`;
+      }
+    }
+
+    $("variantInput").value = sampleVcf;
+    $("loadVariantExample").addEventListener("click", () => {
+      $("variantInput").value = sampleVcf;
+      parseVariants();
+    });
+    $("analyzeVariants").addEventListener("click", parseVariants);
+    $("variantInput").addEventListener("input", () => {
+      $("variantStatus").textContent = "Changes pending";
+      $("downloadVariants").disabled = true;
+    });
+    $("variantFile").addEventListener("change", async event => {
+      const [file] = event.target.files || [];
+      if (!file) return;
+      try {
+        $("variantInput").value = await file.text();
+        parseVariants();
+      } catch (error) {
+        $("variantStatus").textContent = "File error";
+        $("variantSummary").textContent = `Could not read the selected file: ${error.message || error}`;
+      }
+    });
+    $("downloadVariants").addEventListener("click", () => {
+      if (!variantCsv) return;
+      const url = URL.createObjectURL(new Blob([variantCsv], { type:"text/csv;charset=utf-8" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "biojinx-variant-summary.csv";
+      link.click();
+      URL.revokeObjectURL(url);
+      toast("Variant CSV downloaded.");
+    });
+    parseVariants();
 
     function tokenize(command) {
       const tokens = [];
