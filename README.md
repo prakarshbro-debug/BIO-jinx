@@ -36,6 +36,19 @@ npm start
 
 Build the static app with `npm run build`.
 
+## Deploy to Cloudflare Pages
+
+Use `npm run build` as the build command and `dist` as the build output
+directory. The Wrangler configuration declares the Pages output directory and
+project name (`bio-jinx`). To deploy manually, authenticate Wrangler with
+Cloudflare and run:
+
+```sh
+npm run deploy
+```
+
+This builds the app and runs `wrangler pages deploy dist --project-name=bio-jinx`.
+
 ## Install as a browser app
 
 Open the deployed GitHub Pages or HTTPS site in Chrome, Edge, or another
