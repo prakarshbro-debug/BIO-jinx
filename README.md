@@ -9,6 +9,7 @@ A browser-based bioinformatics toolkit focused on coding and interactive tools:
 - Advanced sequence QC: IUPAC base counts, canonical-base GC%, ambiguity fraction, and Shannon entropy.
 - Windowed GC-skew analysis with configurable window and step sizes.
 - Six-frame, complete ATG-to-stop ORF screening with strand/frame, 1-based coordinates, protein translations, and CSV export. Ambiguous sequences are rejected for this operation.
+- ya
 - FASTA/FASTQ QC with read-length range, N50, duplicate identifiers, N counts, and FASTQ mean Phred plus Q20/Q30 fractions.
 - Pandas data audit with dtypes, missingness, duplicate rows, unique counts, descriptive statistics, numeric correlations, and categorical counts.
 - Biopython global pairwise-alignment example in the Python console.
