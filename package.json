@@ -1,3 +1,4 @@
+
 {
   "name": "bio-jinx",
   "version": "1.0.0",
@@ -9,11 +10,10 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler pages deploy dist --project-name bio-jinx"
   },
   "devDependencies": {
     "vite": "^6.1.0",
-    "@cloudflare/vite-plugin": "^1.72.3",
     "wrangler": "^4.175.0"
   }
 }
