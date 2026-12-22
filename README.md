@@ -9,6 +9,7 @@ A browser-based bioinformatics toolkit focused on coding and interactive tools:
 - FASTA/FASTQ parser with record, GC, and Phred-quality summaries.
 - Colored 2D hydrophobic-polar protein-folding toy simulation.
 - Animated overview particles and persistent color, theme, density, and motion settings.
+- our new functions are intrested 
 
 The interface contains no course or lesson content. Tools are integrated into
 the application code; no external sandbox service is used. The Pyodide runtime
