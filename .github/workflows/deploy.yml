@@ -1,14 +1,10 @@
-
-name: Deploy Bio-Jinx to Cloudflare
+name: Deploy Bio-Jinx
 
 on:
   push:
     branches:
       - main
   workflow_dispatch:
-
-permissions:
-  contents: read
 
 jobs:
   deploy:
@@ -27,11 +23,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build Bio-Jinx
+      - name: Build project
         run: npm run build
 
-      - name: Deploy to Cloudflare Workers
-        run: npx wrangler deploy
+      - name: Deploy to Cloudflare
+        run: npx wrangler deploy --config wrangler.toml
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
