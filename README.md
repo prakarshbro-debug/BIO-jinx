@@ -1,7 +1,7 @@
 # BIO-jinx
 Here are conditions 
 A browser-based bioinformatics toolkit focused on coding and interactive tools:
-
+w
 - Python console powered by Pyodide, with Biopython and Pandas.
 - CSV analysis using real Pandas DataFrames.
 - In-app Linux-style file commands for the included FASTA and CSV fixtures.
