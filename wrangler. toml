@@ -1,5 +1,7 @@
+
+
 name = "bio-jinx"
-compatibility_date = "2026-12-16"
+compatibility_date = "2026-12-23"
 
 [assets]
 directory = "./dist"
