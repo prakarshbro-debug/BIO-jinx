@@ -1,0 +1,2 @@
+# Runtime dependency for the standalone Python bioinformatics helpers.
+biopython>=1.83,<2
