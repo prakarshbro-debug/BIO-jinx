@@ -1,7 +1,4 @@
-"use strict";
-
-/* BIO-jinx app-shell service worker.
-   Bump CACHE_NAME whenever any app-shell file changes. */
+Bump CACHE_NAME whenever any app-shell file changes. */
 const CACHE_PREFIX = "bio-jinx-";
 const CACHE_NAME = `${CACHE_PREFIX}v16`;
 const RUNTIME_CACHE = "biojinx-runtime-v1"; // survives app-shell version bumps
